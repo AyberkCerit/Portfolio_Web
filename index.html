@@ -1,221 +1,177 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="tr">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayberk | Software Engineering Portfolio</title>
-    <!-- Modern Tech-Oriented Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <!-- SEO Tags -->
-    <meta name="description"
-        content="Portfolio of Ayberk, a Software Engineering student passionate about OOP, Algorithms, and Software Architecture.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayberk Cerit, yazılım mühendisliği öğrencisi</title>
+<meta name="description" content="Ayberk Cerit, yazılım mühendisliği öğrencisi. Yerelde, cihazda çalışan yapay zekâ: PLA, Laravel projeleri ve staj.">
+<meta name="theme-color" content="#0d0f0e">
+<link rel="canonical" href="https://ayberkcerit.github.io/Portfolio_Web/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayberk Cerit">
+<meta property="og:description" content="Yerelde, cihazda çalışan yapay zekâ.">
+<meta property="og:url" content="https://ayberkcerit.github.io/Portfolio_Web/">
+<meta property="og:image" content="https://ayberkcerit.github.io/Portfolio_Web/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karakterlerden oluşan, ikiye açılıp içinden çip çıkan bir beyin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/JetBrainsMono-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=6">
+<script>document.documentElement.classList.add('js');addEventListener('error',function(){if(!window.__booted)document.documentElement.classList.add('no-gl')},true)</script>
 </head>
-
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="#home" class="logo"><span>&lt;</span>A<span>&gt;</span></a>
-            <ul class="nav-links">
-                <li><a href="#home">About</a></li>
-                <li><a href="#projects">GitHub</a></li>
-                <li><a href="#skills" class="nav-cv-highlight">CV</a></li>
-                <li><a href="#contact">LinkedIn</a></li>
-            </ul>
-        </div>
-    </nav>
+<a class="skip" href="#pla" data-i18n="skip">İçeriğe geç</a>
 
-    <main>
-        <!-- 1. Home / About Me -->
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <p class="greeting"><i class="fa-solid fa-terminal"></i> print("Hello, I'm");</p>
-                <h1 class="name">Ayberk</h1>
-                <h2 class="role">Software Engineering Student</h2>
-                <div class="lang-toggle-container">
-                    <button id="about-lang-toggle" class="btn btn-outline btn-sm">
-                        <i class="fa-solid fa-language"></i> <span id="lang-toggle-text">Türkçe Oku</span>
-                    </button>
-                </div>
-                <div class="bio-container">
-                    <p class="bio" id="bio-en">
-                        Hello, I'm <strong>Ayberk</strong>, a second-year Software Engineering student. Beyond just
-                        keeping up with the rapid
-                        pace of technology, I aim to be a part of its evolution. I built this portfolio to transform my
-                        theoretical knowledge in areas like <strong>C++, Python, Web Development, and AI</strong> into
-                        <em>real-world projects</em>.
-                        Keep scrolling to explore my skills and the projects I've been working on.
-                    </p>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="stage-mask" aria-hidden="true"></div>
 
-                    <p class="bio" id="bio-tr" style="display: none;">
-                        Merhaba, ben <strong>Ayberk</strong>, ikinci sınıf Yazılım Mühendisliği öğrencisiyim. Sadece
-                        teknolojinin hızlı gelişimine ayak uydurmakla kalmayıp, onun evriminin bir parçası olmayı
-                        hedefliyorum. Bu portfolyoyu, <strong>C++, Python, Web Geliştirme ve Yapay Zeka</strong> gibi
-                        alanlardaki teorik bilgilerimi <em>gerçek dünya projelerine</em> dönüştürmek amacıyla
-                        hazırladım.
-                        Yeteneklerimi ve üzerinde çalıştığım projeleri incelemek için aşağı kaydırabilirsiniz.
-                    </p>
-                </div>
-                <div class="cta-group">
-                    <a href="#projects" class="btn btn-primary">
-                        View Projects <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        Let's Connect
-                    </a>
-                </div>
-            </div>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Ayberk Cerit, sayfanın başı" data-i18n-aria="logo"><span aria-hidden="true">/-\<b>&lt;</b></span></a>
+  <nav aria-label="Ana menü" data-i18n-aria="nav">
+    <a href="#projects" data-i18n="nav.projects">Projeler</a>
+    <a href="#contact" data-i18n="nav.contact">İletişim</a>
+    <a href="cv.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+    <button type="button" id="lang" lang="en" aria-label="EN, switch to English">EN</button>
+    <button type="button" id="motion" aria-pressed="false" aria-label="Animasyonu durdur" data-i18n-aria="motion"><span aria-hidden="true">||</span></button>
+  </nav>
+</header>
 
-            <div class="hero-image">
-                <div class="image-wrapper">
-                    <!-- When you add your photo, save it as "profile.jpg" in the same folder -->
-                    <img src="profile.jpg" alt="Ayberk Profile" class="profile-pic" onerror="this.style.display='none'"
-                        width="400" height="400">
-                </div>
-            </div>
-        </section>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-pin">
+      <img class="fallback" src="assets/still.png" alt="" width="1200" height="630" loading="lazy">
+      <div class="sign">
+        <h1>Ayberk Cerit</h1>
+        <p data-i18n="role">Yazılım mühendisliği öğrencisi</p>
+      </div>
+      <p class="claim" id="claim" data-i18n="claim">Yerelde, cihazda çalışan yapay zekâ.</p>
+      <a class="cue" id="cue" href="#pla"><span data-i18n="cue">kaydır</span><span class="wire" id="wire" aria-hidden="true"></span></a>
+    </div>
+  </section>
 
-        <!-- 2. GitHub / Projects -->
-        <section id="projects" class="projects">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="project-grid">
-                <!-- Highlight Project -->
-                <div class="project-card highlight-card">
-                    <div class="card-content">
-                        <div class="project-icon"><i class="fa-solid fa-user"></i></div>
-                        <h3>Portfolio Website</h3>
-                        <p>A modern, responsive portfolio website built with HTML, CSS, and JavaScript. Showcasing
-                            skills, projects, and professional background with a clean, tech-oriented design.</p>
-                        <div class="tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <a href="https://github.com/AyberkCerit?tab=overview&from=2026-03-01&to=2026-03-18"
-                            target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                            <i class="fa-brands fa-github"></i> View Repository
-                        </a>
-                    </div>
-                </div>
-            </div>
+  <section class="scene left" id="pla" data-scene="pla">
+    <div class="text">
+      <h2 data-i18n="pla.h">PLA</h2>
+      <p class="lead" data-i18n="pla.lead">Notlarını okuyup görev ve ölçümlere dönüştüren, internetsiz çalışan masaüstü asistanı.</p>
+      <p data-i18n="pla.p">Markdown notlarını kendi işlemcinde çalışan 2 milyar parametreli bir modelle okur; görev, hatırlatma ve sağlık ölçümüne çevirir. Notlar bilgisayardan çıkmaz, hesap ya da API anahtarı istemez.</p>
+      <dl class="facts">
+        <div><dt data-i18n="pla.f1k">alan doğruluğu, modelin görmediği 200 Türkçe ve İngilizce notta</dt><dd data-i18n="pla.f1v">%91</dd></div>
+        <div><dt data-i18n="pla.f2k">bellek, model çalışırken</dt><dd data-i18n="pla.f2v">1,85 GB</dd></div>
+        <div><dt data-i18n="pla.f3k">bellek, tepside beklerken</dt><dd>27 MB</dd></div>
+      </dl>
+      <p class="tech">Rust, Tauri 2, Svelte 5, llama.cpp, Gemma 4 E2B, SQLite</p>
+      <details>
+        <summary><span data-i18n="more">Ayrıntı</span><span class="sr">: PLA</span></summary>
+        <ul data-i18n="pla.d">
+          <li>Model ölçümle seçildi: beş aday aynı 200 dağınık notta karşılaştırıldı, iki dilde de %80 sınırını geçip 2 GB altında kalan tek aday Gemma 4 E2B Q3_K_M oldu.</li>
+          <li>Önce gereksinimler yazıldı: ISO 29148 düzeninde 267 EARS gereksinimi, yaklaşık 490 otomatik test.</li>
+          <li>Tarihleri model değil Rust hesaplar; dün yazılan "yarın" doğru güne düşer.</li>
+          <li>Sınırı: ekran kartı kullanmaz, asistanın ilk yanıtı işlemcide yaklaşık 42 saniye sürer.</li>
+        </ul>
+      </details>
+      <p class="links"><a class="btn" href="https://github.com/AyberkCerit/personal_life_assistant" target="_blank" rel="noopener">GitHub</a> <a class="btn quiet" href="https://github.com/AyberkCerit/personal_life_assistant/releases/latest" target="_blank" rel="noopener" data-i18n="pla.rel">Windows sürümü</a></p>
+    </div>
+  </section>
 
-            <div class="github-cta">
-                <a href="https://github.com/AyberkCerit?tab=overview&from=2026-03-01&to=2026-03-18" target="_blank"
-                    rel="noopener noreferrer" class="btn btn-primary">
-                    <i class="fa-brands fa-github"></i> Explore All on GitHub
-                </a>
-            </div>
-        </section>
+  <div class="gap" aria-hidden="true"></div>
 
-        <!-- 3. CV / Skills -->
-        <section id="skills" class="skills">
-            <h2 class="section-title">Technical Arsenal</h2>
-            <div class="skills-container">
-                <!-- Skills Category 1 -->
-                <div class="skill-category">
-                    <h3>Core Languages</h3>
-                    <ul class="skill-list">
-                        <li>
-                            <i class="fa-brands fa-cuttlefish"></i>
-                            <div>
-                                <strong>C++</strong>
-                                <span>Advanced OOP, Memory Management</span>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fa-brands fa-python"></i>
-                            <div>
-                                <strong>Python</strong>
-                                <span>Scripting, Prototyping, Data, AI development</span>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fa-brands fa-js"></i>
-                            <div>
-                                <strong>JavaScript & HTML/CSS</strong>
-                                <span>Frontend UI/UX Implementation</span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <!-- Skills Category 2 -->
-                <div class="skill-category">
-                    <h3>Computer Science</h3>
-                    <ul class="skill-list">
-                        <li>
-                            <i class="fa-solid fa-cubes"></i>
-                            <div>
-                                <strong>Object-Oriented Programming</strong>
-                                <span>SOLID Principles, Clean Code</span>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-sitemap"></i>
-                            <div>
-                                <strong>Data Structures & Algorithms</strong>
-                                <span>Graphs, Trees, Complexity Analysis</span>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-puzzle-piece"></i>
-                            <div>
-                                <strong>Design Patterns</strong>
-                                <span>Singleton, Factory, Observer</span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+  <section class="scene right" id="projects" data-scene="projects">
+    <div class="text">
+      <h2 data-i18n="pr.h">Diğer projeler</h2>
+      <article>
+        <h3><a href="https://github.com/AyberkCerit/smart-field-audit-system" target="_blank" rel="noopener">Smart Field Audit System</a></h3>
+        <p data-i18n="pr.1">Belediye saha ekipleri için denetim ve görev yönetimi. Stajımda geliştirdim: rol bazlı yetki, harita üzerinde denetim noktaları, fotoğraflı kanıt.</p>
+        <p class="tech">Laravel, Docker, MySQL, Redis, MinIO, Leaflet</p>
+        <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: Smart Field Audit System</span></summary><p data-i18n="pr.1d">Dosyalar S3 uyumlu MinIO'da tutuluyor. Görev ve denetim noktası değişiklikleri etkinlik kaydına düşüyor. Docker Compose ortamını kurdum ve uygulamayı Railway'de yayına aldım.</p></details>
+      </article>
+      <article>
+        <h3><a href="https://github.com/AyberkCerit/cogni-ticket" target="_blank" rel="noopener">CogniTicket</a></h3>
+        <p data-i18n="pr.2">Destek talebi sistemi. Her talep, kuyruktaki bir işte dil modeliyle (Groq üzerinden Llama 3) çözümlenip önceliklendiriliyor.</p>
+        <p class="tech">Laravel 12, Groq API, Queues, Tailwind, MySQL</p>
+        <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: CogniTicket</span></summary><p data-i18n="pr.2d">Arayüz çerçevesiz JavaScript ile sayfa yenilemeden çalışıyor. Rol bazlı yetki ve Türkçe, İngilizce dil desteği var.</p></details>
+      </article>
+      <article>
+        <h3><a href="https://github.com/AyberkCerit/cms-app_back-end_database" target="_blank" rel="noopener" data-i18n="pr.3h">CMS ve blog platformu</a></h3>
+        <p data-i18n="pr.3">Yazar ve yönetici rolleri olan içerik yönetimi. Odak noktası veritabanı performansıydı.</p>
+        <p class="tech">Laravel 13, PHP 8.4, Spatie Permission, MySQL, Vite</p>
+        <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: CMS</span></summary><p data-i18n="pr.3d">N+1 sorguları eager loading ile kaldırıldı, durum sütunları indekslendi, kategori listesi ve site ayarları önbelleğe alındı. Yazarlar yalnız kendi yazılarını düzenleyebiliyor; içerik Türkçe ve İngilizce tutuluyor.</p></details>
+      </article>
+      <article>
+        <h3><a href="https://github.com/AyberkCerit/roommates" target="_blank" rel="noopener">RoomMates</a></h3>
+        <p data-i18n="pr.4">Öğrencilerin izleme, çalışma ve mülakat odalarında buluştuğu platformun REST API'si. Sunucu Uygulama Geliştirme dersinde yürüttüğümüz ekip projesi.</p>
+        <p class="tech">Java 25, Spring Boot 4.1, Spring Security, Hibernate, MySQL</p>
+        <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: RoomMates</span></summary><p data-i18n="pr.4d">Controller, service ve repository katmanları ayrı; repository'ler Spring Data olmadan EntityManager ile elle yazıldı. Parolalar Argon2id ile saklanıyor. Ön yüzü yok, Swagger UI ve Postman ile kullanılıyor.</p></details>
+      </article>
+    </div>
+  </section>
 
-            <div class="cv-download-container">
-                <a href="cv.pdf" target="_blank" class="btn btn-primary btn-cv-download">
-                    <i class="fa-solid fa-file-pdf"></i> Download Full CV
-                </a>
-            </div>
-        </section>
+  <div class="gap" aria-hidden="true"></div>
 
-        <!-- 4. LinkedIn / Network -->
-        <section id="contact" class="contact">
-            <div class="contact-box">
-                <h2 class="section-title center-title">Let's
-                    Connect</h2>
-                <p class="contact-text">
-                    I'm looking for internship opportunities and I'm open to discussing software architecture and
-                    exciting technologies. Thank you for your time.
-                </p>
-                <div class="network-links">
-                    <a href="https://www.linkedin.com/in/ayberk-cerit-4707a12a4/" target="_blank"
-                        rel="noopener noreferrer" class="btn btn-linkedin">
-                        <i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn
-                    </a>
-                    <a href="mailto:[A2407231005@gmail.com]" class="btn btn-secondary">
-                        <i class="fa-solid fa-envelope"></i> Send an Email
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
+  <section class="scene left" id="background" data-scene="background">
+    <div class="text">
+      <h2 data-i18n="bg.h">Staj, eğitim, yetenekler</h2>
+      <h3 data-i18n="bg.1h">Bilim A.Ş., yazılım geliştirme stajı</h3>
+      <p class="when" data-i18n="bg.1w">Konya Büyükşehir Belediyesi, 7 Temmuz - 17 Ağustos 2026</p>
+      <p data-i18n="bg.1">Belediyenin teknoloji biriminde saha denetim ve görev yönetim sistemini geliştirdim: arka uç, veritabanı tasarımı ve yayına alma.</p>
+      <h3 data-i18n="bg.2h">Gümüşhane Üniversitesi</h3>
+      <p class="when" data-i18n="bg.2w">Yazılım Mühendisliği lisans, 2024'ten beri, 3. sınıf</p>
+      <h3><a href="https://www.freecodecamp.org/certification/fcc-8f89b51a-2986-4298-b835-168ac71e984c/python-v9" target="_blank" rel="noopener" data-i18n="bg.3h">freeCodeCamp Python sertifikası</a></h3>
+      <p class="when">2026</p>
+      <h3 data-i18n="bg.4h">Yetenekler</h3>
+      <dl class="skills">
+        <div><dt data-i18n="sk.1">Diller</dt><dd>Python, C++, PHP, SQL, JavaScript, Java</dd></div>
+        <div><dt data-i18n="sk.2">PLA'da kullandıklarım</dt><dd>Rust, TypeScript, Tauri, Svelte</dd></div>
+        <div><dt data-i18n="sk.3">Web ve veri</dt><dd>Laravel, Spring Boot, MySQL, SQLite, Redis, Docker</dd></div>
+        <div><dt data-i18n="sk.4">Yapay zekâ</dt><dd>llama.cpp, Ollama, Hugging Face, NumPy, Pandas</dd></div>
+        <div><dt data-i18n="sk.5">Temeller</dt><dd data-i18n="sk.5v">Nesne yönelimli programlama, veri yapıları, algoritmalar, yazılım testi, Git</dd></div>
+      </dl>
+    </div>
+  </section>
 
+  <div class="gap" aria-hidden="true"></div>
+
+  <section class="scene right" id="learning" data-scene="learning">
+    <div class="text">
+      <h2 data-i18n="le.h">Şu an öğrendiklerim</h2>
+      <h3 data-i18n="le.1h">Otonom İHA'lar için pekiştirmeli öğrenme</h3>
+      <p data-i18n="le.1">Yolun başındayım. Hedefim, kararı buluttan beklemeyen ve aracın üzerinde çalışan yapay zekâ.</p>
+      <h3 data-i18n="le.2h">Görüntü işleme</h3>
+      <p data-i18n="le.2">Bu dönemki dersim: yoğunluk dönüşümleri, histogram eşitleme, uzamsal filtreleme. Uygulamaları Python ve OpenCV ile yapıyorum.</p>
+      <h3 data-i18n="le.3h">İşletim sistemleri</h3>
+      <p data-i18n="le.3">Bu dönemki dersim: süreçler, bellek, kesmeler ve giriş/çıkış. Cihazda model çalıştırmak bu katmana dayanıyor.</p>
+    </div>
+  </section>
+
+  <div class="gap last" aria-hidden="true"></div>
+
+  <section class="contact" id="contact" data-scene="contact">
+    <div class="text">
+      <h2 data-i18n="ct.h">İletişim</h2>
+      <p class="lead" data-i18n="ct.p">Yapay zekâ ve makine öğrenmesi stajlarına, cihaz üstünde yapay zekâ üzerine sohbete açığım.</p>
+      <p class="links">
+        <a class="btn" href="mailto:a2407231005@gmail.com" data-i18n="ct.mail">E-posta</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/ayberkcerit/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn quiet" href="https://github.com/AyberkCerit" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn quiet" href="cv.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+      </p>
+      <p class="mail">a2407231005@gmail.com</p>
+    </div>
     <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Ayberk.</p>
-            <div class="socials">
-                <a href="https://github.com/AyberkCerit?tab=overview&from=2026-03-01&to=2026-03-18"><i
-                        class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/ayberk-cerit-4707a12a4/"><i class="fa-brands fa-linkedin"></i></a>
-            </div>
-        </div>
+      <span class="logo" aria-hidden="true">/-\<b>&lt;</b></span>
+      <span>© 2026 Ayberk Cerit</span>
+      <a href="https://github.com/AyberkCerit/Portfolio_Web" target="_blank" rel="noopener" data-i18n="ft.src">Sitenin kaynak kodu</a>
     </footer>
-    <script src="script.js"></script>
-</body>
+  </section>
+</main>
 
+<script src="js/brain-data.js?v=6" defer></script>
+<script src="js/shapes.js?v=6" defer></script>
+<script src="js/scene.js?v=6" defer></script>
+<script src="js/i18n.js?v=6" defer></script>
+<script src="js/main.js?v=6" defer></script>
+</body>
 </html>
