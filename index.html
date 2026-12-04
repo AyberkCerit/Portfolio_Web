@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/JetBrainsMono-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){if(!window.__booted)document.documentElement.classList.add('no-gl')},true)</script>
 </head>
 <body>
@@ -35,9 +35,11 @@
     <a href="#projects" data-i18n="nav.projects">Projeler</a>
     <a href="#contact" data-i18n="nav.contact">İletişim</a>
     <a href="cv.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+  </nav>
+  <div class="tools">
     <button type="button" id="lang" lang="en" aria-label="EN, switch to English">EN</button>
     <button type="button" id="motion" aria-pressed="false" aria-label="Animasyonu durdur" data-i18n-aria="motion"><span aria-hidden="true">||</span></button>
-  </nav>
+  </div>
 </header>
 
 <main id="main">
@@ -95,12 +97,6 @@
         <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: CogniTicket</span></summary><p data-i18n="pr.2d">Arayüz çerçevesiz JavaScript ile sayfa yenilemeden çalışıyor. Rol bazlı yetki ve Türkçe, İngilizce dil desteği var.</p></details>
       </article>
       <article>
-        <h3><a href="https://github.com/AyberkCerit/cms-app_back-end_database" target="_blank" rel="noopener" data-i18n="pr.3h">CMS ve blog platformu</a></h3>
-        <p data-i18n="pr.3">Yazar ve yönetici rolleri olan içerik yönetimi. Odak noktası veritabanı performansıydı.</p>
-        <p class="tech">Laravel 13, PHP 8.4, Spatie Permission, MySQL, Vite</p>
-        <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: CMS</span></summary><p data-i18n="pr.3d">N+1 sorguları eager loading ile kaldırıldı, durum sütunları indekslendi, kategori listesi ve site ayarları önbelleğe alındı. Yazarlar yalnız kendi yazılarını düzenleyebiliyor; içerik Türkçe ve İngilizce tutuluyor.</p></details>
-      </article>
-      <article>
         <h3><a href="https://github.com/AyberkCerit/roommates" target="_blank" rel="noopener">RoomMates</a></h3>
         <p data-i18n="pr.4">Öğrencilerin izleme, çalışma ve mülakat odalarında buluştuğu platformun REST API'si. Sunucu Uygulama Geliştirme dersinde yürüttüğümüz ekip projesi.</p>
         <p class="tech">Java 25, Spring Boot 4.1, Spring Security, Hibernate, MySQL</p>
@@ -137,12 +133,14 @@
   <section class="scene right" id="learning" data-scene="learning">
     <div class="text">
       <h2 data-i18n="le.h">Şu an öğrendiklerim</h2>
-      <h3 data-i18n="le.1h">Otonom İHA'lar için pekiştirmeli öğrenme</h3>
-      <p data-i18n="le.1">Yolun başındayım. Hedefim, kararı buluttan beklemeyen ve aracın üzerinde çalışan yapay zekâ.</p>
+      <p class="lead" data-i18n="le.lead">Yol haritam T biçiminde: uzun çizgisi cihazda çalışan yapay zekâ, yan dalları gömülü sistemler.</p>
+      <h3 data-i18n="le.1h">Cihazda çalışan yapay zekâ</h3>
+      <p data-i18n="le.1">Temel katmandayım: klasik makine öğrenmesiyle veriden rapora uçtan uca bir proje. Sırada PyTorch ile derin öğrenme var.</p>
+      <details><summary><span data-i18n="more">Ayrıntı</span><span class="sr">: yol haritası</span></summary><p data-i18n="le.1d">Katmanlar sırayla: temel, derin öğrenme, görüntü ve yerel dil modelleri, model sıkıştırma (INT8/INT4, budama, damıtma), cihazda çıkarım (ONNX Runtime, LiteRT, llama.cpp) ve sonunda modeli bir karta sığdırıp gecikmeyi, belleği ve enerjiyi ölçmek.</p></details>
       <h3 data-i18n="le.2h">Görüntü işleme</h3>
-      <p data-i18n="le.2">Bu dönemki dersim: yoğunluk dönüşümleri, histogram eşitleme, uzamsal filtreleme. Uygulamaları Python ve OpenCV ile yapıyorum.</p>
-      <h3 data-i18n="le.3h">İşletim sistemleri</h3>
-      <p data-i18n="le.3">Bu dönemki dersim: süreçler, bellek, kesmeler ve giriş/çıkış. Cihazda model çalıştırmak bu katmana dayanıyor.</p>
+      <p data-i18n="le.2">Bu dönemki dersim: yoğunluk dönüşümleri, histogram eşitleme, uzamsal filtreleme; Python ve OpenCV ile. Sırada Stanford CS231n ve küçük bir nesne dedektörünün dizüstünde ilk ölçümü var.</p>
+      <h3 data-i18n="le.3h">Gömülü sistemler</h3>
+      <p data-i18n="le.3">Zephyr ile gömülü C'ye başlıyorum; ilk hedef I2C üzerinden sensör okumak. Rust ve Linux'u PLA'da zaten kullanıyorum.</p>
     </div>
   </section>
 
@@ -168,10 +166,10 @@
   </section>
 </main>
 
-<script src="js/brain-data.js?v=6" defer></script>
-<script src="js/shapes.js?v=6" defer></script>
-<script src="js/scene.js?v=6" defer></script>
-<script src="js/i18n.js?v=6" defer></script>
-<script src="js/main.js?v=6" defer></script>
+<script src="js/brain-data.js?v=10" defer></script>
+<script src="js/shapes.js?v=10" defer></script>
+<script src="js/scene.js?v=10" defer></script>
+<script src="js/i18n.js?v=10" defer></script>
+<script src="js/main.js?v=10" defer></script>
 </body>
 </html>

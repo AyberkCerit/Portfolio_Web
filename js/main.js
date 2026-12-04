@@ -223,7 +223,7 @@ const s5 = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); };
 function gapT(g, y) { const v = (g.mid - y) / vh; return mob ? seg(v, 1.05, .10) : seg(v, 1.33, -.32); }
 
 /* ---------- loop ---------- */
-let sy = window.scrollY, last = 0, t0 = 0, slow = 0, frames = 0, raised = false, paused = false, vel = 0, veil = 1;
+let sy = window.scrollY, last = 0, t0 = 0, slow = 0, frames = 0, raised = false, paused = false, vel = 0, veil = 1, glideStop = null;
 const shot = new URLSearchParams(location.search).has('shot');
 function frame(now) {
   requestAnimationFrame(frame);
@@ -240,6 +240,7 @@ function frame(now) {
       const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n;
       for (let i = 0; i < n; i++) { const e = raw - sy, o = 5.6 + 8.5 * clamp(Math.abs(e) / vh / .45); vel += (e * o * o - 2 * o * vel) * h; sy += vel * h; }
     }
+    if (glideStop) { sy = raw; vel = 0; }             /* a scripted glide is already smooth: follow it exactly, so card and text never part */
     if (raw > end) { const lim = clamp(sy, raw - vh * .6, raw + vh * .6); if (lim !== sy) { sy = lim; vel = 0; } }
     if (Math.abs(raw - sy) < .4 && Math.abs(vel) < 6) { sy = raw; vel = 0; }
     if (!paused) spin += clamp(Math.abs(d) / vh, 0, 1) * dt * 2.2;
@@ -267,16 +268,48 @@ function frame(now) {
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.gx = (e.clientX / W - .5) * .22; mouse.gy = (e.clientY / vh - .5) * .14; }, { passive: true });
 document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; mouse.gx = mouse.gy = 0; });
 addEventListener('resize', measureSoon);
+/* the menu marks where you are: PLA and other projects count as Projects */
+const navLinks = { projects: $('nav a[href="#projects"]'), contact: $('nav a[href="#contact"]') };
+let navOn = null;
+function markNav() {
+  if (!M) return;
+  const y = window.scrollY + vh * .45, at = id => M.sc.find(s => s.id === id);
+  const p0 = at('pla'), l0 = at('learning'), c0 = at('contact');
+  const on = c0 && y >= c0.top - vh * .1 ? 'contact' : p0 && l0 && y >= p0.top && y < l0.top ? 'projects' : null;
+  if (on === navOn) return; navOn = on;
+  for (const k in navLinks) if (navLinks[k]) { if (k === on) navLinks[k].setAttribute('aria-current', 'location'); else navLinks[k].removeAttribute('aria-current'); }
+}
+addEventListener('scroll', markNav, { passive: true });
 const motion = $('#motion');
 motion.addEventListener('click', () => { paused = !paused; motion.setAttribute('aria-pressed', String(paused)); motion.firstElementChild.textContent = paused ? '|>' : '||'; });
-/* the cue plays the opening instead of jumping over it; any input hands control back */
+/* scripted scrolls: the page glides instead of jumping, and any input hands control back */
+function glide(to, D, curve) {
+  if (glideStop) glideStop();
+  const from = window.scrollY, t1 = performance.now(), evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  let live = true; const stop = glideStop = () => { live = false; if (glideStop === stop) glideStop = null; evs.forEach(n => removeEventListener(n, stop)); };
+  setTimeout(() => live && evs.forEach(n => addEventListener(n, stop, { passive: true })), 60);
+  (function go(n) { if (!live) return; const k = clamp((n - t1) / D); window.scrollTo(0, mix(from, to, curve(k))); if (k < 1) requestAnimationFrame(go); else stop(); })(t1);
+}
+/* where the browser would land for an anchor, scroll-padding and scroll-margin included; no paint happens in between */
+function anchorY(id) {
+  const el = id && document.getElementById(id); if (!el) return 0;
+  const y0 = window.scrollY; el.scrollIntoView(); const y = window.scrollY; window.scrollTo(0, y0); return y;
+}
+/* the cue plays the opening instead of jumping over it */
 cueEl.addEventListener('click', e => {
   if (REDUCED.matches || e.detail === 0) return;            /* keyboard: plain anchor */
   e.preventDefault();
-  const from = window.scrollY, to = M.heroTop + M.heroH, t1 = performance.now(), D = 6400 * (1 - clamp((from - M.heroTop) / M.heroH)) + 300;
-  let live = true; const stop = () => { live = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => removeEventListener(n, stop)); };
-  setTimeout(() => ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, stop, { passive: true })), 60);
-  (function go(n) { if (!live) return; const k = clamp((n - t1) / D); window.scrollTo(0, mix(from, to, k * k * (3 - 2 * k) * .4 + k * .6)); if (k < 1) requestAnimationFrame(go); else stop(); })(t1);
+  const D = 6400 * (1 - clamp((window.scrollY - M.heroTop) / M.heroH)) + 300;
+  glide(M.heroTop + M.heroH, D, k => k * k * (3 - 2 * k) * .4 + k * .6);
+});
+/* menu and logo: a short glide, longer for longer trips but never slow */
+for (const a of document.querySelectorAll('.top a[href^="#"]')) a.addEventListener('click', e => {
+  if (REDUCED.matches || e.detail === 0 || !M) return;     /* keyboard and reduced motion: plain anchor */
+  e.preventDefault();
+  const to = anchorY(a.hash.slice(1)), dist = Math.abs(to - window.scrollY) / vh;
+  if (dist < .02) return;
+  if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+  glide(to, Math.min(1900, 380 + 420 * Math.sqrt(dist)), k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 });
 new ResizeObserver(measureSoon).observe($('#main'));
 REDUCED.addEventListener && REDUCED.addEventListener('change', () => { dirty = true; measureSoon(); });
@@ -285,5 +318,6 @@ if (document.fonts && document.fonts.load) document.fonts.load('700 16px "JetBra
 window.__film = { st, get M() { return M; }, get size() { return scene.size; }, set time(v) { t0 = v; } };
 window.__booted = true; root.classList.remove('no-gl');
 measure();
+markNav();
 requestAnimationFrame(frame);
 })();
